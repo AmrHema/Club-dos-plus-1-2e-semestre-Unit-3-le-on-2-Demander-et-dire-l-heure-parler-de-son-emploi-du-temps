@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --masculin-color: #48dbfb;
+            --feminin-color: #ff9ff3;
+            --verbe-color: #1dd1a1;
+            --expr-color: #feca57;
+            --bg-color: #f7f1e3;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 10px;
+            color: #2d3436;
+        }
+
+        header {
+            text-align: center;
+            margin: 20px auto;
+            max-width: 800px;
+            background: white;
+            padding: 30px 15px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 2px solid var(--primary-color);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: #576574;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+        }
+
+        .section-title {
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+            border-right: 8px solid var(--primary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px 10px;
+            border-radius: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-bottom: 5px solid #dfe6e9;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .fr {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2d3436;
+            direction: ltr;
+        }
+
+        .ar {
+            color: #636e72;
+            font-size: 0.95rem;
+        }
+
+        /* تلوين الأقسام */
+        .masculin .section-title { border-color: var(--masculin-color); color: var(--masculin-color); }
+        .masculin .card { border-color: var(--masculin-color); }
+        
+        .feminin .section-title { border-color: var(--feminin-color); color: var(--feminin-color); }
+        .feminin .card { border-color: var(--feminin-color); }
+        
+        .verbes .section-title { border-color: var(--verbe-color); color: var(--verbe-color); }
+        .verbes .card { border-color: var(--verbe-color); }
+        
+        .expressions .section-title { border-color: var(--expr-color); color: var(--expr-color); }
+        .expressions .card { border-color: var(--expr-color); }
+
+        @media (max-width: 480px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BRAVO! en français</h1>
+        <p>Club @dos plus 1 - 2e semestre -Unité 3 -  leçon 2 Demander et dire l'heure, parler de son emploi du temps</p>
+    </header>
+
+    <div id="app"></div>
+
+    <script>
+        const vocabulary = [
+            {
+                category: "Noms masculins - أسماء مذكرة",
+                id: "masculin",
+                words: [
+                    {fr: "un emploi du temps", ar: "جدول مواعيد (الحصص)"}, {fr: "le début", ar: "البداية"},
+                    {fr: "un cours", ar: "حصة"}, {fr: "le matin", ar: "الصباح"},
+                    {fr: "un goût", ar: "ميل / رغبة"}, {fr: "le midi", ar: "منتصف النهار"},
+                    {fr: "un jour", ar: "يوم"}, {fr: "l'après-midi", ar: "بعد الظهر"},
+                    {fr: "un congé", ar: "عطلة"}, {fr: "le soir", ar: "المساء"},
+                    {fr: "un rendez-vous", ar: "موعد / لقاء"}, {fr: "le minuit", ar: "منتصف الليل"},
+                    {fr: "un personnage", ar: "شخصية"}
+                ]
+            },
+            {
+                category: "Noms féminins - أسماء مؤنثة",
+                id: "feminin",
+                words: [
+                    {fr: "une semaine", ar: "أسبوع"}, {fr: "une langue", ar: "لغة"},
+                    {fr: "une journée", ar: "فترة النهار"}, {fr: "une activité", ar: "نشاط"},
+                    {fr: "une heure", ar: "ساعة (زمنية)"}, {fr: "une musique", ar: "موسيقى"},
+                    {fr: "une demi-heure", ar: "نصف ساعة"}, {fr: "la fin", ar: "النهاية"}
+                ]
+            },
+            {
+                category: "Verbes - أفعال",
+                id: "verbes",
+                words: [
+                    {fr: "commencer", ar: "يبدأ"}, {fr: "expliquer", ar: "يشرح"},
+                    {fr: "terminer", ar: "ينهي"}, {fr: "préférer", ar: "يفضل"},
+                    {fr: "se terminer", ar: "ينتهي"}, {fr: "savoir", ar: "يعرف"},
+                    {fr: "exprimer", ar: "يعبر عن"}
+                ]
+            },
+            {
+                category: "Expressions & Adjectifs - تعبيرات وصفات",
+                id: "expressions",
+                words: [
+                    {fr: "préféré", ar: "مفضل"}, {fr: "par jour", ar: "يومياً"},
+                    {fr: "sauf", ar: "ما عدا"}, {fr: "chaque", ar: "كل"},
+                    {fr: "mais", ar: "لكن"}, {fr: "tout", ar: "كل"},
+                    {fr: "pendant", ar: "أثناء / خلال"}, {fr: "c'est facile !", ar: "هذا سهل"},
+                    {fr: "pile. juste", ar: "بالضبط / تماماً"}, {fr: "c'est difficile !", ar: "هذا صعب"},
+                    {fr: "par semaine", ar: "أسبوعياً"}, {fr: "en avance", ar: "مبكراً (قبل الميعاد)"}
+                ]
+            }
+        ];
+
+        const app = document.getElementById('app');
+
+        vocabulary.forEach(section => {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = `section-container ${section.id}`;
+            
+            sectionDiv.innerHTML = `
+                <div class="section-title">${section.category}</div>
+                <div class="grid-container">
+                    ${section.words.map(w => `
+                        <div class="card" onclick="speak('${w.fr}')">
+                            <span class="fr">${w.fr}</span>
+                            <span class="ar">${w.ar}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            app.appendChild(sectionDiv);
+        });
+
+        function speak(text) {
+            // إيقاف أي صوت شغال حالياً لمنع التداخل
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            utterance.rate = 0.9; // سرعة هادئة قليلاً للتعلم
+            utterance.pitch = 1;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
